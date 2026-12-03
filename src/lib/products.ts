@@ -22,3 +22,8 @@ export function getRelatedProducts(product: Product, limit = 3): Product[] {
     .filter((p) => p.id !== product.id && p.category === product.category)
     .slice(0, limit);
 }
+export const categories: Category[] = ["jewellery", "watches"];
+
+export function isCategory(value: string): value is Category {
+  return (categories as string[]).includes(value);
+}

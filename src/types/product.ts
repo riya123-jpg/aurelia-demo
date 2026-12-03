@@ -5,8 +5,7 @@ export type Subcategory =
   | "necklaces"
   | "earrings"
   | "bracelets"
-  | "mechanical"
-  | "automatic";
+  | "bracelet watches";
 
 export type ProductImage = {
   src: string;
