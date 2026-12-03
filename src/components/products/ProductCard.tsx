@@ -26,7 +26,7 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
 
         <div className="mt-4">
-          <p className="text-xs uppercase tracking-widest text-muted">
+          <p className="text-xs uppercase tracking-wider text-muted md:tracking-widest">
             {product.subcategory}
           </p>
          <h3 className="mt-1 font-serif text-lg leading-snug md:text-xl">{product.name}</h3>

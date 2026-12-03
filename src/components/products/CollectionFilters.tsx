@@ -32,7 +32,7 @@ function FilterLink({ href, active, children }: FilterLinkProps) {
       href={href}
       scroll={false}
       aria-current={active ? "true" : undefined}
-      className={`border-b py-1 text-sm capitalize transition-colors ${
+      className={`border-b py-1 text-sm transition-colors ${
         active
           ? "border-ink text-ink"
           : "border-transparent text-muted hover:text-ink"
@@ -52,12 +52,12 @@ export function CollectionFilters({
   const subcategories = category ? subcategoriesByCategory[category] : [];
 
   return (
-    <div className="mt-10 md:mt-14">
-      <div className="flex flex-col gap-5 border-y border-line py-4 md:flex-row md:items-center md:justify-between">
+    <div className="mt-8 md:mt-10">
+      <div className="flex flex-col gap-3 border-y border-line py-3 md:flex-row md:items-center md:justify-between md:gap-5 md:py-4">
         <nav aria-label="Category">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {categoryItems.map((item) => (
-              <li key={item.label}>
+              <li key={item.label} className="hidden text-xs uppercase tracking-widest text-muted md:block">
                 <FilterLink
                   href={buildCollectionHref({
                     category: item.value,
@@ -111,8 +111,8 @@ export function CollectionFilters({
               </FilterLink>
             </li>
             {subcategories.map((sub) => (
-              <li key={sub}>
-                <FilterLink
+              <li key={sub}  className="capitalize">
+                <FilterLink 
                   href={buildCollectionHref({ category, type: sub, sort })}
                   active={type === sub}
                 >

@@ -3,9 +3,9 @@ import type { Category, Product, Subcategory } from "@/types/product";
 export type SortKey = "featured" | "price-asc" | "price-desc";
 
 export const sortOptions: { value: SortKey; label: string }[] = [
-  { value: "featured", label: "Recommended" },
-  { value: "price-asc", label: "Price: low to high" },
-  { value: "price-desc", label: "Price: high to low" },
+  { value: "featured", label: "Featured" },
+  { value: "price-asc", label: "Lowest price" },
+  { value: "price-desc", label: "Highest price" },
 ];
 
 export const subcategoriesByCategory: Record<Category, Subcategory[]> = {

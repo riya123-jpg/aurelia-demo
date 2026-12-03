@@ -1,37 +1,43 @@
-import { getAllProducts } from "@/lib/products";
-import { formatPrice } from "@/lib/format";
-import { buildProductEnquiryLink } from "@/lib/whatsapp";
+import Link from "next/link";
+import { BrandStory } from "@/components/home/BrandStory";
+import { CollectionTiles } from "@/components/home/CollectionTiles";
+import { EnquiryCta } from "@/components/home/EnquiryCta";
+import { Hero } from "@/components/home/Hero";
+import { HowItWorks } from "@/components/home/HowItWorks";
+import { Container } from "@/components/layouts/Container";
+import { ProductGrid } from "@/components/products/ProductGrid";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { getFeaturedProducts } from "@/lib/products";
 
 export default function Home() {
-  const products = getAllProducts();
+  const featured = getFeaturedProducts().slice(0, 4);
 
   return (
-    <main className="mx-auto max-w-5xl px-6 py-20">
-      <p className="text-sm uppercase tracking-[0.2em] text-brass">
-        Jewellery & Watches
-      </p>
-      <h1 className="mt-4 font-serif text-5xl text-ink md:text-7xl">Aurelia</h1>
-      <p className="mt-6 max-w-md text-muted">
-        Design test page. We will replace this with the real home page.
-      </p>
+    <>
+      <Hero />
+      <CollectionTiles />
 
-      <ul className="mt-16 divide-y divide-line border-y border-line">
-        {products.map((product) => (
-          <li
-            key={product.id}
-            className="flex items-baseline justify-between py-5"
+      <section
+        className="border-t border-line py-16 md:py-24"
+        aria-labelledby="selected-heading"
+      >
+        <Container>
+          <SectionHeading id="selected-heading" title="Selected pieces" />
+          <div className="mt-10 md:mt-14">
+            <ProductGrid products={featured} />
+          </div>
+          <Link
+            href="/collections"
+            className="mt-12 inline-block border-b border-ink pb-1 text-sm transition-colors hover:border-brass hover:text-brass"
           >
-            <span className="font-serif text-2xl">{product.name}</span>
-            <span className="text-muted">{formatPrice(product.price)}</span>
-            <a
-              href={buildProductEnquiryLink(product.name)}
-              className="text-sm text-brass underline underline-offset-4"
-            >
-              Enquire
-            </a>
-          </li>
-        ))}
-      </ul>
-    </main>
+            View all pieces
+          </Link>
+        </Container>
+      </section>
+
+      <BrandStory />
+      <HowItWorks />
+      <EnquiryCta />
+    </>
   );
 }

@@ -73,7 +73,7 @@ export default async function CategoryPage({
   const copy = categoryCopy[category];
 
   return (
-    <Container className="py-12 md:py-24">
+    <Container className="py-10 md:py-16">
       <header className="max-w-xl">
         <p className="text-xs uppercase tracking-[0.2em] text-brass">
           Collections
