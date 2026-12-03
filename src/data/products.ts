@@ -120,7 +120,7 @@ export const products: Product[] = [
     price: 11000,
     images: [
       {
-        src: "/image/products/freshwater-pearl-strand-01.jpg",
+        src: "/image/products/freshwater-pearl-strand-02.jpg",
         alt: "Strand of small pearls with a gold-tone clasp on a white tray",
       },
     ],

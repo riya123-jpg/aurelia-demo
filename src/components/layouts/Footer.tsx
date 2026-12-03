@@ -10,7 +10,7 @@ export function Footer() {
   );
 
   return (
-    <footer className="mt-24 border-t border-line bg-stone">
+    <footer className=" border-t border-line bg-stone">
       <Container className="grid gap-12 py-16 md:grid-cols-3">
         <div>
           <p className="font-serif text-2xl uppercase tracking-[0.25em]">
