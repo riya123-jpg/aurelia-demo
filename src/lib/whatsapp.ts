@@ -1,8 +1,19 @@
-const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "";
+const rawNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "";
+const WHATSAPP_NUMBER = rawNumber.replace(/\D/g, "");
+
+const hasWhatsAppNumber =
+  WHATSAPP_NUMBER.length >= 8 && WHATSAPP_NUMBER.length <= 15;
+
+if (!hasWhatsAppNumber && process.env.NODE_ENV === "development") {
+  console.warn(
+    "NEXT_PUBLIC_WHATSAPP_NUMBER is missing or invalid. WhatsApp links will fall back to /contact.",
+  );
+}
 
 export function buildWhatsAppLink(message: string): string {
-  const text = encodeURIComponent(message);
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+  if (!hasWhatsAppNumber) return "/contact";
+
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
 export function buildProductEnquiryLink(productName: string): string {
