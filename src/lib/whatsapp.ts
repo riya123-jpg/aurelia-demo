@@ -21,3 +21,20 @@ export function buildProductEnquiryLink(productName: string): string {
     `Hello Aurelia, I'm interested in the ${productName}. Could you share more details?`,
   );
 }
+
+type ContactMessageInput = {
+  name: string;
+  piece?: string;
+  message: string;
+};
+
+export function buildContactMessage({
+  name,
+  piece,
+  message,
+}: ContactMessageInput): string {
+  const lines = [`Hello Aurelia, my name is ${name.trim()}.`];
+  if (piece) lines.push(`I'm asking about: ${piece}.`);
+  lines.push(message.trim());
+  return lines.join("\n");
+}
