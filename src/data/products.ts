@@ -138,7 +138,7 @@ export const products: Product[] = [
     slug: "square-bracelet-watch",
     name: "Square Bracelet Watch",
     category: "watches",
-    subcategory: "bracelet watches",
+    subcategory: "watches",
     shortDescription: "A small square case with Roman numerals.",
     description:
       "A small square case with a cream dial and Roman numerals, on a gold-tone link bracelet with a fold-over clasp.",
@@ -163,7 +163,7 @@ export const products: Product[] = [
     slug: "oval-cocktail-watch",
     name: "Oval Cocktail Watch",
     category: "watches",
-    subcategory: "bracelet watches",
+    subcategory: "watches",
     shortDescription: "A slim oval face on a patterned gold-tone band.",
     description:
       "A slim oval case with a pale dial and a thin ring of small stones around it. The bracelet is a woven pattern of gold-tone links.",
@@ -188,7 +188,7 @@ export const products: Product[] = [
     slug: "pink-dial-watch",
     name: "Pink Dial Watch",
     category: "watches",
-    subcategory: "bracelet watches",
+    subcategory: "watches",
     shortDescription: "A small rectangular case with a soft pink dial.",
     description:
       "A small rectangular case with a soft pink dial, on a slim silver-tone bracelet. Quartz movement.",

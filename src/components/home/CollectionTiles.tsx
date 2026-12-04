@@ -16,7 +16,7 @@ const tiles: Tile[] = [
   {
     category: "jewellery",
     title: "Jewellery",
-    src: "/image/products/crossover-pave-ring-gold-01.avif",
+    src: "/image/products/solitaire-ring-white-gold-01.webp",
   },
   {
     category: "watches",

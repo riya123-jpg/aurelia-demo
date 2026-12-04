@@ -2,7 +2,7 @@ import Link from "next/link";
 import { navLinks, siteConfig } from "@/data/site";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { Container } from "./Container";
-import { MobileMenu } from "./Mobilemenu";
+import { MobileMenu } from "./MobileMenu";
 
 export function Header() {
   const whatsappHref = buildWhatsAppLink(
