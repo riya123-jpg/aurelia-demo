@@ -10,6 +10,8 @@ export type Subcategory =
 export type ProductImage = {
   src: string;
   alt: string;
+  /** Marks a tight crop of images[0] intended for PDP gallery inspection rather than card hover swaps. */
+  isCropDetail?: boolean;
 };
 
 export type ProductSpec = {
@@ -31,4 +33,5 @@ export type Product = {
   specifications: ProductSpec[];
   isFeatured: boolean;
   isBestSeller: boolean;
+  photoStatus?: "verified" | "pending";
 };

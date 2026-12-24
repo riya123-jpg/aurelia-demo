@@ -3,6 +3,7 @@ type SectionHeadingProps = {
   eyebrow?: string;
   title: string;
   description?: string;
+  align?: "left" | "center";
 };
 
 export function SectionHeading({
@@ -10,9 +11,12 @@ export function SectionHeading({
   eyebrow,
   title,
   description,
+  align = "left",
 }: SectionHeadingProps) {
+  const alignment = align === "center" ? "mx-auto text-center" : "";
+
   return (
-    <header className="max-w-xl">
+    <header className={`max-w-xl ${alignment}`}>
       {eyebrow && (
         <p className="text-xs uppercase tracking-[0.2em] text-brass">
           {eyebrow}
@@ -20,11 +24,17 @@ export function SectionHeading({
       )}
       <h2
         id={id}
-        className={`font-serif text-3xl md:text-5xl ${eyebrow ? "mt-3" : ""}`}
+        className={`font-serif text-3xl leading-[1.08] tracking-[-0.01em] md:text-5xl ${
+          eyebrow ? "mt-3" : ""
+        }`}
       >
         {title}
       </h2>
-      {description && <p className="mt-4 text-muted">{description}</p>}
+      {description && (
+        <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted md:text-base">
+          {description}
+        </p>
+      )}
     </header>
   );
 }

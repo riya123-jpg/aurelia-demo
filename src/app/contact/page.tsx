@@ -1,77 +1,198 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
 import { Container } from "@/components/layouts/Container";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
-import { siteConfig } from "@/data/site";
-import { getAllProducts } from "@/lib/products";
-import { buildWhatsAppLink } from "@/lib/whatsapp";
+import { buildWhatsAppLink, isWhatsAppConfigured } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Message Aurelia on WhatsApp or write an enquiry about any piece.",
+    "Get in touch with Aurelia on WhatsApp or prepare a personal enquiry about watches, jewellery, sizing or availability.",
 };
 
-export default function ContactPage() {
-  const { contact } = siteConfig;
-  const pieces = getAllProducts().map((product) => product.name);
-  const whatsappHref = buildWhatsAppLink("Hello Aurelia, I have a question.");
+const contactImage = {
+  src: "/images/contact-editorial-v3.webp",
+  alt: "Two fluted gold-tone band rings presented inside a cream velvet and leather jewellery box",
+};
+
+const faqs = [
+  {
+    question: "How do I enquire about a product?",
+    answer:
+      "Open any piece to view its details and tap Enquire on WhatsApp—your message opens with the piece name and reference code already filled in. You can also use the form on this page to prepare a message for WhatsApp.",
+  },
+  {
+    question: "Can I ask about sizing?",
+    answer:
+      "Yes. Ring sizes and bracelet watch fit can be discussed directly on WhatsApp or noted in your message on the enquiry form before making a decision.",
+  },
+  {
+    question: "How can I check availability?",
+    answer:
+      "Because Aurelia is an enquiry-led storefront rather than an automated cart, questions about current availability, details or Price on enquiry pieces are answered one to one via WhatsApp.",
+  },
+];
+
+type ContactPageProps = {
+  searchParams: Promise<{
+    category?: string | string[];
+    product?: string | string[];
+  }>;
+};
+
+function firstString(value: string | string[] | undefined): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+function EnquiriesUnavailable() {
+  return (
+    <div className="border border-line bg-cream/30 p-6 md:p-8">
+      <h3 className="font-serif text-2xl">
+        Enquiries are temporarily unavailable
+      </h3>
+      <p className="mt-3 text-sm leading-relaxed text-muted">
+        Our enquiry channel is being set up. Please check back soon.
+      </p>
+      {process.env.NODE_ENV === "development" && (
+        <p className="mt-4 text-xs text-muted">
+          Developer note: configure NEXT_PUBLIC_WHATSAPP_NUMBER in .env.local.
+        </p>
+      )}
+    </div>
+  );
+}
+
+export default async function ContactPage({ searchParams }: ContactPageProps) {
+  const params = await searchParams;
+  const initialCategory = firstString(params.category);
+  const initialProduct = firstString(params.product);
+
+  const whatsappHref = buildWhatsAppLink(
+    initialProduct
+      ? `Hello Aurelia, I would like to know more about the ${initialProduct}.`
+      : "Hello Aurelia, I would like to know more about your collection.",
+  );
 
   return (
-    <Container className="py-12 md:py-20">
-      <header className="max-w-xl">
+    <Container className="py-10 md:py-16">
+      <Breadcrumb
+        items={[{ label: "Home", href: "/" }, { label: "Contact" }]}
+      />
+
+      <header className="mt-6 max-w-2xl">
         <p className="text-xs uppercase tracking-[0.2em] text-brass">
-          Contact
+          Get in touch
         </p>
-        <h1 className="mt-4 font-serif text-4xl md:text-6xl">Ask us anything</h1>
-        <p className="mt-6 text-pretty text-muted">
-          The quickest way to reach us is WhatsApp. You can also write your
-          question below and we will prepare the message for you.
+
+        <h1 className="mt-4 font-serif text-4xl leading-tight md:text-6xl">
+          We&apos;re here to help.
+        </h1>
+
+        <p className="mt-6 max-w-xl text-base leading-7 text-muted">
+          Questions about a ring size, dial finish or piece availability? Reach
+          out directly below.
         </p>
       </header>
 
-      <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-20">
+      <div className="mt-12 grid gap-14 lg:grid-cols-2 lg:gap-20">
+        {/* Contact options */}
         <div>
-          <WhatsAppButton href={whatsappHref}>Message on WhatsApp</WhatsAppButton>
+          {isWhatsAppConfigured && (
+            <div>
+              <WhatsAppButton href={whatsappHref}>
+                Message on WhatsApp
+              </WhatsAppButton>
 
-          <h2 className="mt-12 text-xs uppercase tracking-widest text-muted">
-            Details
-          </h2>
-          <dl className="mt-4 divide-y divide-line border-y border-line text-sm">
-            <div className="grid grid-cols-3 gap-4 py-3">
-              <dt className="text-muted">Address</dt>
-              <dd className="col-span-2">{contact.address.join(", ")}</dd>
+              <p className="mt-3 text-[13px] leading-relaxed text-muted">
+                Opens WhatsApp in a new tab. Your message is sent only when you
+                send it in WhatsApp.
+              </p>
             </div>
-            <div className="grid grid-cols-3 gap-4 py-3">
-              <dt className="text-muted">Hours</dt>
-              <dd className="col-span-2">{contact.hours}</dd>
-            </div>
-            <div className="grid grid-cols-3 gap-4 py-3">
-              <dt className="text-muted">Email</dt>
-              <dd className="col-span-2">
-                <a href={`mailto:${contact.email}`} className="hover:text-brass">
-                  {contact.email}
-                </a>
-              </dd>
-            </div>
-            <div className="grid grid-cols-3 gap-4 py-3">
-              <dt className="text-muted">Phone</dt>
-              <dd className="col-span-2">{contact.phone}</dd>
-            </div>
-          </dl>
-          <p className="mt-4 text-xs text-muted">
-            Aurelia is a fictional brand. The address, phone number and email
-            on this page are demo details.
-          </p>
+          )}
+
+          <section
+            aria-labelledby="contact-details-heading"
+            className={`${isWhatsAppConfigured ? "mt-10 border-t border-line pt-6" : ""}`}
+          >
+            <h2
+              id="contact-details-heading"
+              className="text-xs uppercase tracking-[0.16em] text-muted"
+            >
+              How enquiries work
+            </h2>
+
+            <p className="mt-4 max-w-md text-[0.9375rem] leading-7 text-muted">
+              For product questions, availability and sizing enquiries, WhatsApp
+              is our direct enquiry channel. Submitting the form prepares your
+              enquiry text and opens WhatsApp—your message is sent only when you
+              send it in WhatsApp.
+            </p>
+          </section>
+
+          <div className="relative mt-10 aspect-[5/4] overflow-hidden border border-line/70 bg-stone">
+            <Image
+              src={contactImage.src}
+              alt={contactImage.alt}
+              fill
+              preload
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover object-center"
+            />
+          </div>
         </div>
 
-        <div>
-          <h2 className="font-serif text-3xl">Send an enquiry</h2>
-          <div className="mt-6">
-            <EnquiryForm pieces={pieces} />
+        {/* Enquiry form */}
+        <div id="enquiry-form" className="scroll-mt-24">
+          <div className="border-b border-line pb-5">
+            <h2 className="font-serif text-3xl md:text-4xl">
+              Enquiry form
+            </h2>
+
+            <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">
+              Tell us which piece you are asking about and continue directly on
+              WhatsApp.
+            </p>
+          </div>
+
+          <div className="mt-7">
+            {isWhatsAppConfigured ? (
+              <EnquiryForm
+                initialCategory={initialCategory}
+                initialProduct={initialProduct}
+              />
+            ) : (
+              <EnquiriesUnavailable />
+            )}
           </div>
         </div>
       </div>
+
+      {/* FAQ section */}
+      <section
+        id="faq"
+        aria-labelledby="faq-heading"
+        className="mt-16 scroll-mt-24 border-t border-line pt-14 md:mt-20 md:pt-16"
+      >
+        <SectionHeading
+          id="faq-heading"
+          eyebrow="Questions"
+          title="Frequently asked"
+        />
+
+        <dl className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
+          {faqs.map((item) => (
+            <div key={item.question} className="border-t border-ink pt-5">
+              <dt className="font-serif text-2xl text-ink">{item.question}</dt>
+              <dd className="mt-3 text-[0.9375rem] leading-relaxed text-muted">
+                {item.answer}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     </Container>
   );
 }

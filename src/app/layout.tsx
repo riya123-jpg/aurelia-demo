@@ -26,7 +26,17 @@ export const metadata: Metadata = {
     template: "%s | Aurelia",
   },
   description:
-    "Aurelia is a demo jewellery and watch boutique. Browse rings, necklaces and watches, and enquire on WhatsApp.",
+    "Aurelia is a curated jewellery and watches showcase. Explore rings, necklaces and timepieces, and enquire directly on WhatsApp.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    siteName: "Aurelia",
+    title: "Aurelia | Jewellery & Watches",
+    description:
+      "Explore Aurelia watches, rings and necklaces in warm gold tones, pearl and silver accents.",
+  },
 };
 
 export default function RootLayout({

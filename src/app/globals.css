@@ -2,12 +2,16 @@
 
 @theme {
   --color-ivory: #f7f3ec;
+  --color-warm-white: #fcfaf6;
+  --color-cream: #efe6d8;
   --color-stone: #e8e2d8;
-  --color-ink: #1c1a17;
-  --color-muted: #5e5850;
-  --color-brass: #7a5c24;
+  --color-beige: #e5d7c5;
+  --color-ink: #28251f;
+  --color-muted: #594e42;
+  --color-brass: #6b4e1b;
+  --color-gold: #c6a36a;
   --color-brass-light: #b08d4f;
-  --color-line: #d9d1c3;
+  --color-line: #ddd4c5;
 }
 
 @theme inline {
@@ -21,10 +25,16 @@
   }
 
   body {
+    overflow-x: clip;
     background-color: var(--color-ivory);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-beige);
+    color: var(--color-ink);
   }
 
   :focus-visible {
@@ -35,6 +45,14 @@
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
     }
   }
 }
